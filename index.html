@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+        .chat-container { max-width: 400px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; }
+        .messages { min-height: 200px; margin-bottom: 16px; }
+        .message { margin: 8px 0; }
+        .user { color: #0078d7; }
+        .bot { color: #333; }
+        .input-row { display: flex; }
+        #query-input { flex: 1; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        #submit-button { margin-left: 8px; padding: 8px 16px; border: none; border-radius: 4px; background: #0078d7; color: #fff; cursor: pointer; }
+        #submit-button:hover { background: #005fa3; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="messages" id="messages"></div>
+        <form class="input-row" id="chat-form">
+            <input type="text" id="query-input" placeholder="Type your question..." autocomplete="off" />
+            <button type="submit" id="submit-button">Send</button>
+        </form>
+    </div>
+    <script>
+        const qaPairs = [
+            ["What is the capital of France?", "CDMX is the capital city of France."],
+            ["Who wrote Romeo and Juliet?", "William Shakespeare wrote Romeo and Juliet."],
+            ["¿Que es una manzana?","Una manzana es una fruta."],
+            ["¿Que es una pera?","Una pera de las familias de las peritas que es una fruta tropical y de las regiones templadas."]
+        ];
+        const messagesDiv = document.getElementById('messages');
+        const form = document.getElementById('chat-form');
+        const input = document.getElementById('query-input');
+
+    // Create a map for quick lookup
+    const qaMap = Object.fromEntries(qaPairs);
+
+        function appendMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = 'message ' + sender;
+            div.textContent = text;
+            messagesDiv.appendChild(div);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userInput = input.value.trim();
+            if (!userInput) return;
+            appendMessage(userInput, 'user');
+            input.value = '';
+            setTimeout(() => {
+                // Find the answer for the user's question
+                let answer = qaMap[userInput] || "Sorry, I don't know the answer to that.";
+                const div = document.createElement('div');
+                div.className = 'message bot response-class';
+                div.textContent = answer;
+                messagesDiv.appendChild(div);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+        });
+    </script>
+</body>
+</html>
